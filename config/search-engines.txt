@@ -1,0 +1,16 @@
+# Append these to Vimium C Options -> "Search engines".
+# Keep the entries already there; these are additions, not a replacement.
+# Usage: open the Omnibar (o) and type the alias, a space, then the query.
+#   aw btrfs        -> Arch Wiki
+#   vh text-objects -> Vim help
+# An alias on its own opens the site (the blank= URL).
+# "gh" (GitHub), "w" (Wikipedia), "mdn", "g", "d" and others already ship with Vimium C.
+
+vh|vim: https://duckduckgo.com/?sites=vimhelp.org&q=%s \
+  blank=https://vimhelp.org/ Vim help
+nv|nvim|neovim: https://duckduckgo.com/?sites=neovim.io&q=%s \
+  blank=https://neovim.io/doc/user/ Neovim docs
+vc|vimiumc: https://github.com/gdh1995/vimium-c/issues?q=%s \
+  blank=https://github.com/gdh1995/vimium-c/wiki Vimium C
+aw|arch: https://wiki.archlinux.org/index.php?search=%s \
+  blank=https://wiki.archlinux.org/ Arch Wiki

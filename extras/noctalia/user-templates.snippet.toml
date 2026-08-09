@@ -1,0 +1,5 @@
+# append to ~/.config/noctalia/user-templates.toml
+[templates.vimiumc]
+input_path = "~/.config/noctalia/templates/vimium-c.css"
+output_path = "~/.cache/noctalia/vimium-c.css"
+post_hook = "notify-send 'Vimium C' 'theme regenerated - run vimium-c-apply'"

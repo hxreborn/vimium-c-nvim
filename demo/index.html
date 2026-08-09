@@ -1,0 +1,124 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Vimium C practice page</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #101010; color: #e4e4e4;
+         font: 15px/1.6 ui-sans-serif, system-ui, sans-serif; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 28px 24px 170px; }
+  h1 { font-size: 19px; margin: 0 0 4px; font-weight: 600; }
+  .sub { color: #949494; margin: 0 0 26px; font-size: 14px; }
+  h2 { font-size: 14px; margin: 0 0 10px; font-weight: 600; color: #e4e4e4; }
+  section { border: 1px solid #262626; border-radius: 8px; background: #181818;
+            padding: 16px; margin-bottom: 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  table { border-collapse: collapse; width: 100%; }
+  td { padding: 4px 8px 4px 0; vertical-align: top; border-bottom: 1px solid #232323; }
+  td:first-child { width: 130px; white-space: nowrap; }
+  kbd { font: 12px ui-monospace, monospace; background: #242424; border: 1px solid #333;
+        border-radius: 4px; padding: 1px 5px; color: #e4e4e4; }
+  .new { color: #a9dc76; }
+  .dup { color: #7d7d7d; }
+  ul { margin: 0; padding-left: 18px; columns: 2; }
+  li { margin: 3px 0; }
+  a { color: #8ab4f8; }
+  input, textarea { font: inherit; background: #111; color: #e4e4e4; border: 1px solid #333;
+                    border-radius: 6px; padding: 7px 9px; width: 100%; }
+  p.body { color: #b9b9b9; }
+  .legend { color: #8a8a8a; font-size: 13px; margin: 0 0 18px; }
+</style>
+<div class="wrap">
+  <h1>Vimium C practice page</h1>
+  <p class="sub">Served over http because Vimium doesn't inject into file:// unless you allow it.</p>
+  <p class="legend"><span class="new">green</span> = added by this keymap &middot;
+     <span class="dup">grey</span> = also added, but a shorter stock key already does it</p>
+
+  <section>
+    <h2>Link hints, press <kbd>s</kbd>, or <kbd>S</kbd> for a new tab</h2>
+    <ul>
+      <li><a href="#a">Documentation</a></li><li><a href="#b">Repository</a></li>
+      <li><a href="#c">Issues</a></li><li><a href="#d">Discussions</a></li>
+      <li><a href="#e">Releases</a></li><li><a href="#f">Wiki</a></li>
+      <li><a href="#g">Keyboard shortcuts</a></li><li><a href="#h">Search engines</a></li>
+      <li><a href="#i">Exclusion rules</a></li><li><a href="#j">Custom CSS</a></li>
+      <li><a href="#k">Advanced options</a></li><li><a href="#l">Help dialog</a></li>
+      <li><a href="#m">Omnibar</a></li><li><a href="#n">Marks</a></li>
+      <li><a href="#o">Find mode</a></li><li><a href="#p">Insert mode</a></li>
+    </ul>
+  </section>
+
+  <div class="grid">
+    <section>
+      <h2>Insert mode</h2>
+      <p class="body"><kbd>i</kbd> shows the badge bottom-left. <kbd>gi</kbd> jumps to a field
+         with the same badge. Two fields sit here, so it also marks both in magenta, brightest
+         on the one it picked. Tab cycles, typing dismisses the marks.</p>
+      <p><input type="text" placeholder="gi lands here"></p>
+      <p style="margin-top:8px"><textarea rows="2" placeholder="second field"></textarea></p>
+    </section>
+
+    <section>
+      <h2>Find</h2>
+      <p class="body">Press <kbd>/</kbd> then type <b>keyboard</b>, cycle with <kbd>n</kbd> /
+         <kbd>N</kbd>. The word appears here: keyboard, keyboard, keyboard, keyboard.</p>
+      <p class="body">The find bar stays lowercase. It sits outside the caps rule.</p>
+    </section>
+
+    <section>
+      <h2>Omnibar</h2>
+      <table>
+        <tr><td><kbd>o</kbd> <kbd>O</kbd></td><td>open / in new tab <span class="dup">(&lt;space&gt;ff, fn)</span></td></tr>
+        <tr><td><kbd>b</kbd> <kbd>B</kbd></td><td>bookmarks <span class="dup">(&lt;space&gt;fb)</span></td></tr>
+        <tr><td><kbd>T</kbd></td><td>switch open tabs <span class="dup">(&lt;space&gt;bb)</span></td></tr>
+        <tr><td><kbd class="new">&lt;space&gt;fh</kbd></td><td class="new">history only</td></tr>
+        <tr><td><kbd>ge</kbd> <kbd>gE</kbd></td><td>edit current URL</td></tr>
+      </table>
+    </section>
+
+    <section>
+      <h2>Search keywords, type them in the Omnibar</h2>
+      <table>
+        <tr><td><kbd class="new">vh</kbd></td><td class="new">vim help</td></tr>
+        <tr><td><kbd class="new">nv</kbd></td><td class="new">neovim</td></tr>
+        <tr><td><kbd class="new">vc</kbd></td><td class="new">vimium c</td></tr>
+        <tr><td><kbd class="new">aw</kbd></td><td class="new">arch wiki</td></tr>
+        <tr><td><kbd class="new">mdn</kbd></td><td class="new">mdn</td></tr>
+        <tr><td><kbd>g</kbd> <kbd>d</kbd> <kbd>gh</kbd> <kbd>w</kbd> <kbd>y</kbd></td>
+            <td>google, ddg, github, wikipedia, youtube</td></tr>
+      </table>
+    </section>
+
+    <section>
+      <h2>History &amp; tabs</h2>
+      <table>
+        <tr><td><kbd class="new">&lt;c-o&gt;</kbd> <kbd class="new">&lt;c-i&gt;</kbd></td>
+            <td class="new">back / forward (jumplist)</td></tr>
+        <tr><td><kbd>H</kbd> <kbd>L</kbd></td><td>previous / next tab</td></tr>
+        <tr><td><kbd>^</kbd></td><td>last-used tab</td></tr>
+        <tr><td><kbd>t</kbd> <kbd>x</kbd> <kbd>X</kbd></td><td>new / close / restore</td></tr>
+        <tr><td><kbd>g0</kbd> <kbd>g$</kbd></td><td>first / last tab</td></tr>
+      </table>
+    </section>
+
+    <section>
+      <h2>Page</h2>
+      <table>
+        <tr><td><kbd class="new">gs</kbd></td><td class="new">view source (was hijacked)</td></tr>
+        <tr><td><kbd>yf</kbd></td><td>copy a link URL by hint</td></tr>
+        <tr><td><kbd class="new">\</kbd></td><td class="new">pass next key to the page</td></tr>
+        <tr><td><kbd>gu</kbd> <kbd>gU</kbd></td><td>up one level / site root</td></tr>
+        <tr><td><kbd>m</kbd> <kbd>`</kbd></td><td>set / jump to mark</td></tr>
+        <tr><td><kbd>?</kbd></td><td>help overlay</td></tr>
+      </table>
+    </section>
+  </div>
+
+  <section>
+    <h2>Scrolling</h2>
+    <p class="body"><kbd>j</kbd> <kbd>k</kbd> <kbd>d</kbd> <kbd>u</kbd> <kbd>gg</kbd> <kbd>G</kbd>
+       with filler below so the page scrolls.</p>
+    <div style="height:900px"></div>
+    <p class="body">Bottom. <kbd>gg</kbd> goes back up. keyboard.</p>
+  </section>
+</div>

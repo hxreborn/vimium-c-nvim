@@ -1,0 +1,45 @@
+# flash.nvim style hints
+unmap f
+unmap F
+map s  LinkHints.activate
+map S  LinkHints.activateOpenInNewTab
+
+# buffer nav, H/L like LazyVim
+unmap H
+unmap L
+map H  previousTab
+map L  nextTab
+map [b previousTab
+map ]b nextTab
+
+# history, since H/L are tabs here
+map <c-o> goBack
+map <c-i> goForward
+
+# leader: buffers
+map <space>bd removeTab
+map <space>bo closeOtherTabs
+map <space>bb Vomnibar.activateTabSelection
+map <space>br restoreTab
+map <space>bp togglePinTab
+map <space>b] moveTabRight
+map <space>b[ moveTabLeft
+
+# leader: search and find
+map <space>/  enterFindMode
+map <space>ff Vomnibar.activate
+map <space>fn Vomnibar.activateInNewTab
+map <space>fb Vomnibar.activateBookmarks
+map <space>fh Vomnibar.activateHistory
+
+# leader: utils
+map <space>y copyCurrentUrl
+map <space>h goBack
+map <space>l goForward
+map <space>r reload
+
+# gi with the insert badge, field picker included
+map gi runKey keys="$W+focusInput+enterInsertMode"
+
+# send the next key straight to the page, for sites with their own shortcuts
+map \ passNextKey
